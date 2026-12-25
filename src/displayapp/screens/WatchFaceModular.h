@@ -87,6 +87,7 @@ namespace Pinetime {
         Complication heart;
         lv_obj_t* heartIcon;
         Complication battery;
+        lv_obj_t* chargingIcon;
 
         lv_task_t* taskRefresh;
       };
