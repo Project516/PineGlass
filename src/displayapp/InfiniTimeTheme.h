@@ -17,10 +17,8 @@ namespace Colors {
   static constexpr lv_color_t pink = LV_COLOR_MAKE(0xff, 0x37, 0x5f);
   static constexpr lv_color_t brown = LV_COLOR_MAKE(0xac, 0x8e, 0x68);
 
-  // Activity ring colors
+  // Activity ring color
   static constexpr lv_color_t move = LV_COLOR_MAKE(0xfa, 0x11, 0x4f);
-  static constexpr lv_color_t exercise = LV_COLOR_MAKE(0xa6, 0xff, 0x00);
-  static constexpr lv_color_t stand = LV_COLOR_MAKE(0x1e, 0xea, 0xef);
 
   static constexpr lv_color_t secondaryLabel = LV_COLOR_MAKE(0x8e, 0x8e, 0x93);
   static constexpr lv_color_t button = LV_COLOR_MAKE(0x3a, 0x3a, 0x3c);
