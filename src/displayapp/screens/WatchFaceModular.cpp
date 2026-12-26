@@ -124,6 +124,12 @@ WatchFaceModular::WatchFaceModular(DisplayApp* app,
   lv_label_set_text_static(heartIcon, Symbols::heartBeat);
   lv_obj_align(heartIcon, nullptr, LV_ALIGN_CENTER, 0, -11);
 
+  chargingIcon = lv_label_create(battery.base, nullptr);
+  lv_obj_set_style_local_text_color(chargingIcon, LV_LABEL_PART_MAIN, LV_STATE_DEFAULT, Colors::green);
+  lv_label_set_text_static(chargingIcon, Symbols::bolt);
+  lv_obj_align(chargingIcon, nullptr, LV_ALIGN_CENTER, 0, -11);
+  lv_obj_set_hidden(chargingIcon, true);
+
   Refresh();
   taskRefresh = lv_task_create(RefreshTaskCallback, LV_DISP_DEF_REFR_PERIOD, LV_TASK_PRIO_MID, this);
 }
@@ -243,11 +249,20 @@ void WatchFaceModular::Refresh() {
   if (batteryPercent.IsUpdated() || charging.IsUpdated()) {
     const uint8_t percent = batteryPercent.Get();
     lv_arc_set_value(battery.arc, percent);
-    const lv_color_t color = (percent <= 20 && !charging.Get()) ? Colors::red : Colors::green;
+    const bool isCharging = charging.Get();
+    const lv_color_t color = (percent <= 20 && !isCharging) ? Colors::red : Colors::green;
     lv_obj_set_style_local_line_color(battery.arc, LV_ARC_PART_INDIC, LV_STATE_DEFAULT, color);
-    lv_obj_set_style_local_line_color(battery.arc, LV_ARC_PART_BG, LV_STATE_DEFAULT, lv_color_mix(color, LV_COLOR_BLACK, LV_OPA_30));
+    lv_obj_set_style_local_line_color(battery.arc,
+                                      LV_ARC_PART_BG,
+                                      LV_STATE_DEFAULT,
+                                      lv_color_mix(color, LV_COLOR_BLACK, isCharging ? LV_OPA_40 : LV_OPA_30));
+    lv_obj_set_style_local_bg_color(battery.base,
+                                    LV_OBJ_PART_MAIN,
+                                    LV_STATE_DEFAULT,
+                                    isCharging ? lv_color_mix(Colors::green, LV_COLOR_BLACK, LV_OPA_20) : Colors::bgDark);
+    lv_obj_set_hidden(chargingIcon, !isCharging);
     lv_label_set_text_fmt(battery.value, "%d", percent);
-    lv_obj_align(battery.value, nullptr, LV_ALIGN_CENTER, 0, 0);
+    lv_obj_align(battery.value, nullptr, LV_ALIGN_CENTER, 0, isCharging ? 12 : 0);
   }
 }
 
